@@ -1,4 +1,4 @@
-name: Build APK
+name: Build APK v1.1
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -8,11 +8,11 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v3
-        with: { gradle-version: '8.9' }
+        with: { gradle-version: '8.9.1' }
       - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-      - run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: knox-dead-display-v1.0
+          name: knox-dead-display-v1.1
           path: app/build/outputs/apk/debug/*.apk
